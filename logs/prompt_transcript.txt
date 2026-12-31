@@ -488,3 +488,15 @@ update. Also, log this and the last prompt into the logs folder"
 "Also, add the facebook feed, enquiry and enquiry status screenshots"
 
 ------------------------------------------------------------------------------
+
+[Prompt #62 | 2026-12-31 13:56:12 +05:30]
+"When accessing the sales dashboard for the first time in a session, it should
+ask for the clerk auth at first. Then after verification the sales team would
+be able to see the updates on the dashboard"
+
+------------------------------------------------------------------------------
+
+[Prompt #63 | 2026-12-31 13:58:26 +05:30]
+"Now, push the updates made and log this as well"
+
+------------------------------------------------------------------------------
