@@ -44,7 +44,15 @@ function CategoryBadge({ category }: { category: TicketRecord["lead_category"] }
   );
 }
 
-function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLabel: string }) {
+function DashboardBody({
+  auth,
+  emailLabel,
+  getFreshToken,
+}: {
+  auth: AuthContextHeaders;
+  emailLabel: string;
+  getFreshToken?: () => Promise<string | null>;
+}) {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [approvals, setApprovals] = useState<PendingApprovalItem[]>([]);
   const [tickets, setTickets] = useState<TicketRecord[]>([]);
@@ -70,9 +78,12 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
   const loadAll = useCallback(async (silent = false) => {
     if (silent && inFlightRef.current) return;
     inFlightRef.current = true;
-    const reqAuth = { token: authToken, devEmail: authDevEmail };
-    if (!silent) setLoading(true);
-    setError(null);
+    const freshToken = getFreshToken ? await getFreshToken() : authToken;
+    const reqAuth = { token: freshToken ?? authToken, devEmail: authDevEmail };
+    if (!silent) {
+      setLoading(true);
+      setError(null);
+    }
     try {
       const [m, a, t, ap] = await Promise.all([
         salesApi.metrics(reqAuth),
@@ -83,6 +94,7 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
         }),
         salesApi.appointments(reqAuth),
       ]);
+      setError(null);
       setMetrics(m);
       setApprovals(a.items);
       setTickets(t.items);
@@ -91,12 +103,12 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
         prev ? t.items.find((x) => x.ticket_ref === prev.ticket_ref) ?? null : null
       );
     } catch (e) {
-      if (!silent) setError(e instanceof Error ? e.message : "Failed to load dashboard.");
+      setError(e instanceof Error ? e.message : "Failed to load dashboard.");
     } finally {
       inFlightRef.current = false;
       if (!silent) setLoading(false);
     }
-  }, [authToken, authDevEmail, categoryFilter, search]);
+  }, [authToken, authDevEmail, categoryFilter, search, getFreshToken]);
 
   useEffect(() => {
     loadAll();
@@ -189,7 +201,7 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
             >
               <RefreshCw className={cn("size-4 shrink-0", loading && "animate-spin")} />
             </button>
-            {HAS_CLERK && <UserButton afterSignOutUrl="/sales/sign-in" />}
+            {HAS_CLERK && <UserButton />}
           </div>
         </div>
       </header>
@@ -552,7 +564,7 @@ function ClerkSalesDashboard() {
     );
   }
   const emailLabel = user?.primaryEmailAddress?.emailAddress ?? "Clerk Authenticated";
-  return <DashboardBody auth={{ token }} emailLabel={emailLabel} />;
+  return <DashboardBody auth={{ token }} emailLabel={emailLabel} getFreshToken={getToken} />;
 }
 
 export function SalesDashboard() {

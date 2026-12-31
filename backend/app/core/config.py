@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     # Clerk Auth
     clerk_issuer_url: str = ""
     clerk_jwks_url: str = ""
+    clerk_secret_key: str = ""
     allowed_sales_emails: str = ""
     dev_auth_bypass: bool = True
 
