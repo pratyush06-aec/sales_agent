@@ -15,5 +15,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-dvh antialiased">{children}</body>
     </html>
   );
-  return clerkKey ? <ClerkProvider publishableKey={clerkKey}>{body}</ClerkProvider> : body;
+  return clerkKey ? (
+    <ClerkProvider publishableKey={clerkKey} afterSignOutUrl="/sales/sign-in">
+      {body}
+    </ClerkProvider>
+  ) : (
+    body
+  );
 }
