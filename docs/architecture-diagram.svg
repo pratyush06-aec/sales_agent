@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0866FF"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+    </marker>
+    <filter id="shadow" x="-4%" y="-6%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="680" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="1168" height="648" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="60" font-size="22" font-weight="700" fill="#0F172A" letter-spacing="-0.4">PropertyConnect — System Architecture</text>
+  <text x="48" y="83" font-size="13" fill="#64748B">Human-in-the-Loop AI Real Estate Lead Acquisition &amp; Sales Orchestration · Mahima Palm Springs, Jaipur</text>
+  <rect x="920" y="40" width="232" height="32" rx="16" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="1036" y="60" font-size="11.5" font-weight="600" fill="#047857" text-anchor="middle">HITL Enforced: Approve Before Call</text>
+
+  <!-- Band 1: Client Interfaces -->
+  <rect x="40" y="108" width="1120" height="122" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-dasharray="4 4"/>
+  <text x="58" y="128" font-size="10.5" font-weight="700" fill="#475569" letter-spacing="0.8">1. INTERFACES (NEXT.JS 15 · REACT 19 · TAILWIND CSS v4)</text>
+
+  <!-- Customer FB Page -->
+  <g filter="url(#shadow)">
+    <rect x="64" y="142" width="320" height="72" rx="10" fill="#18191A"/>
+    <circle cx="92" cy="178" r="14" fill="#0866FF"/>
+    <text x="92" y="184" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">f</text>
+    <text x="118" y="169" font-size="13.5" font-weight="600" fill="#F8FAFC">Customer Social Feed (/)</text>
+    <text x="118" y="187" font-size="11" fill="#CBD5E1">Sponsored Ad · /property · /enquiry</text>
+    <text x="118" y="202" font-size="11" fill="#94A3B8">/enquiry-status (zero internal data)</text>
+  </g>
+
+  <!-- Clerk Auth -->
+  <g filter="url(#shadow)">
+    <rect x="460" y="142" width="220" height="72" rx="10" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="570" y="170" font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">Clerk Authentication</text>
+    <text x="570" y="188" font-size="11" fill="#64748B" text-anchor="middle">RS256 JWKS Verification</text>
+    <text x="570" y="203" font-size="10.5" fill="#475569" text-anchor="middle">Allowlisted Sales Email</text>
+  </g>
+
+  <!-- Sales Dashboard -->
+  <g filter="url(#shadow)">
+    <rect x="760" y="142" width="376" height="72" rx="10" fill="#0F172A"/>
+    <text x="786" y="169" font-size="13.5" font-weight="600" fill="#FFFFFF">Internal Sales Dashboard (/sales)</text>
+    <text x="786" y="187" font-size="11" fill="#CBD5E1">KPIs · Pending Approvals (Approve / Reject / Info)</text>
+    <text x="786" y="202" font-size="11" fill="#94A3B8">Unified Ticket Drawer · Transcript · 5s Auto-Poll</text>
+  </g>
+
+  <!-- Arrows Interface -> Backend -->
+  <line x1="224" y1="214" x2="224" y2="274" stroke="#0866FF" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <text x="234" y="250" font-size="10.5" font-weight="600" fill="#0866FF">POST /api/leads</text>
+
+  <line x1="680" y1="178" x2="758" y2="178" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="948" y1="214" x2="948" y2="274" stroke="#059669" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="764" y="250" font-size="10.5" font-weight="600" fill="#047857">POST /api/leads/{id}/approve + /api/tickets</text>
+
+  <!-- Band 2: FastAPI Core & State Machine -->
+  <rect x="40" y="276" width="760" height="162" rx="12" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <text x="58" y="296" font-size="10.5" font-weight="700" fill="#1E40AF" letter-spacing="0.8">2. FASTAPI ORCHESTRATION BACKEND (PYTHON 3.13 · SQLALCHEMY 2 · BACKGROUNDTASKS)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="310" width="214" height="106" rx="9" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="171" y="335" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">HITL State Machine</text>
+    <text x="171" y="355" font-size="10.5" fill="#475569" text-anchor="middle">PENDING_APPROVAL</text>
+    <text x="171" y="370" font-size="10.5" fill="#059669" font-weight="600" text-anchor="middle">↓ (Human Approve Only)</text>
+    <text x="171" y="385" font-size="10.5" fill="#475569" text-anchor="middle">READY_TO_CALL → QUEUED</text>
+    <text x="171" y="402" font-size="10" fill="#64748B" text-anchor="middle">Blocks unauth / opt-out / dupes</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="302" y="310" width="218" height="106" rx="9" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="411" y="335" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Post-Call Intelligence</text>
+    <text x="411" y="355" font-size="10.5" fill="#475569" text-anchor="middle">Primary: Groq gpt-oss-120b</text>
+    <text x="411" y="372" font-size="10.5" fill="#475569" text-anchor="middle">Fallback: Gemini 2.5 Flash</text>
+    <text x="411" y="389" font-size="10.5" fill="#1D4ED8" text-anchor="middle">Strict Pydantic Validation</text>
+    <text x="411" y="404" font-size="10" fill="#64748B" text-anchor="middle">Preserves transcript on fail</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="544" y="310" width="232" height="106" rx="9" fill="#FFFFFF" stroke="#93C5FD"/>
+    <text x="660" y="335" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Deterministic Lead Scoring</text>
+    <text x="660" y="356" font-size="10.5" fill="#BE123C" font-weight="600" text-anchor="middle">HOT: 70–100 (Priority)</text>
+    <text x="660" y="373" font-size="10.5" fill="#B45309" font-weight="600" text-anchor="middle">WARM: 40–69 (Follow-up)</text>
+    <text x="660" y="390" font-size="10.5" fill="#0369A1" font-weight="600" text-anchor="middle">COLD: 0–39 (Nurture)</text>
+    <text x="660" y="405" font-size="10" fill="#64748B" text-anchor="middle">Opt-out overrides score</text>
+  </g>
+
+  <!-- Neon DB Box -->
+  <rect x="828" y="276" width="332" height="162" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+  <text x="846" y="296" font-size="10.5" font-weight="700" fill="#065F46" letter-spacing="0.8">3. NEON POSTGRESQL (PRISMA SCHEMA)</text>
+  <g filter="url(#shadow)">
+    <rect x="848" y="310" width="292" height="106" rx="9" fill="#FFFFFF" stroke="#6EE7B7"/>
+    <text x="994" y="334" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">8 Relational Tables (public)</text>
+    <text x="994" y="356" font-size="11" fill="#334155" text-anchor="middle">users · leads · approvals · calls</text>
+    <text x="994" y="374" font-size="11" fill="#334155" text-anchor="middle">tickets (1:1 lead) · notifications</text>
+    <text x="994" y="392" font-size="11" fill="#334155" text-anchor="middle">appointments · events (audit/idem)</text>
+  </g>
+
+  <!-- Arrows Backend <-> DB & Intelligence -->
+  <line x1="278" y1="363" x2="300" y2="363" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="520" y1="363" x2="542" y2="363" stroke="#475569" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="776" y1="363" x2="846" y2="363" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+
+  <!-- Band 3: Real-Time Voice Pipeline -->
+  <rect x="40" y="468" width="760" height="164" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="58" y="488" font-size="10.5" font-weight="700" fill="#92400E" letter-spacing="0.8">4. REAL-TIME VOICE AI LAYER (LIVEKIT AGENT WORKER · ANANYA · ~1.0s TURN LATENCY)</text>
+
+  <g filter="url(#shadow)">
+    <rect x="64" y="504" width="160" height="104" rx="9" fill="#FFFFFF" stroke="#FCD34D"/>
+    <text x="144" y="530" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Twilio SIP</text>
+    <text x="144" y="548" font-size="10.5" fill="#475569" text-anchor="middle">Outbound PSTN</text>
+    <text x="144" y="565" font-size="10" fill="#64748B" text-anchor="middle">TWILIO_FROM_NUMBER</text>
+    <text x="144" y="582" font-size="10" fill="#64748B" text-anchor="middle">→ Customer Phone</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="242" y="504" width="168" height="104" rx="9" fill="#FFFFFF" stroke="#FCD34D"/>
+    <text x="326" y="530" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Deepgram STT</text>
+    <text x="326" y="548" font-size="10.5" fill="#475569" text-anchor="middle">nova-3 (multi)</text>
+    <text x="326" y="565" font-size="10" fill="#64748B" text-anchor="middle">interim_results=True</text>
+    <text x="326" y="582" font-size="10" fill="#64748B" text-anchor="middle">endpointing: 250ms</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="428" y="504" width="168" height="104" rx="9" fill="#FFFFFF" stroke="#FCD34D"/>
+    <text x="512" y="530" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Groq Live LLM</text>
+    <text x="512" y="548" font-size="10.5" fill="#475569" text-anchor="middle">openai/gpt-oss-20b</text>
+    <text x="512" y="565" font-size="10" fill="#64748B" text-anchor="middle">8-Stage Hinglish Flow</text>
+    <text x="512" y="582" font-size="10" fill="#059669" font-weight="600" text-anchor="middle">484ms · 4 Tools</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="614" y="504" width="162" height="104" rx="9" fill="#FFFFFF" stroke="#FCD34D"/>
+    <text x="695" y="530" font-size="12" font-weight="700" fill="#0F172A" text-anchor="middle">Sarvam Streaming</text>
+    <text x="695" y="548" font-size="10.5" fill="#475569" text-anchor="middle">bulbul:v3 · shreya</text>
+    <text x="695" y="565" font-size="10" fill="#64748B" text-anchor="middle">16kHz Linear PCM</text>
+    <text x="695" y="582" font-size="10" fill="#059669" font-weight="600" text-anchor="middle">292ms warm TTFB</text>
+  </g>
+
+  <!-- Arrows Voice Pipeline -->
+  <line x1="224" y1="556" x2="240" y2="556" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+  <line x1="410" y1="556" x2="426" y2="556" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+  <line x1="596" y1="556" x2="612" y2="556" stroke="#D97706" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+
+  <!-- Dispatch & Webhook Arrows -->
+  <line x1="171" y1="416" x2="171" y2="502" stroke="#D97706" stroke-width="2" marker-end="url(#arrowAmber)"/>
+  <text x="179" y="456" font-size="10" font-weight="600" fill="#B45309">Dispatch + SIP</text>
+  <line x1="411" y1="502" x2="411" y2="418" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="419" y="456" font-size="10" font-weight="600" fill="#475569">Transcript Webhook</text>
+
+  <!-- Band 4: WhatsApp Notifications -->
+  <rect x="828" y="468" width="332" height="164" rx="12" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="846" y="488" font-size="10.5" font-weight="700" fill="#166534" letter-spacing="0.8">5. TWILIO WHATSAPP SANDBOX</text>
+
+  <g filter="url(#shadow)">
+    <rect x="848" y="504" width="292" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC"/>
+    <text x="864" y="525" font-size="11.5" font-weight="700" fill="#0F172A">Customer Post-Call Summary</text>
+    <text x="864" y="541" font-size="10" fill="#64748B">No score, no category, no internal notes</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="848" y="562" width="292" height="48" rx="8" fill="#FFFFFF" stroke="#86EFAC"/>
+    <text x="864" y="583" font-size="11.5" font-weight="700" fill="#0F172A">Sales Team Ticket Alert</text>
+    <text x="864" y="599" font-size="10" fill="#64748B">Category + summary (no score / approver)</text>
+  </g>
+
+  <line x1="776" y1="400" x2="846" y2="528" stroke="#059669" stroke-width="1.8" marker-end="url(#arrowGreen)"/>
+</svg>

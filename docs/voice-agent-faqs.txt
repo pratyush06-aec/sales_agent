@@ -1,0 +1,38 @@
+MAHIMA PALM SPRINGS - VERIFIED FAQ BANK & GUARDRAILS
+Single source of truth synced with: backend/app/core/property_config.py
+======================================================================
+
+GUARDRAILS
+----------
+1. Never invent property amenities (pool, gym, clubhouse, park, etc.).
+2. Never invent available inventory, tower counts, floor numbers, or unit numbers.
+3. Never promise discounts, festive offers, price locks, or negotiation terms.
+4. Never guarantee appreciation, rental yield, or investment returns.
+5. Never misrepresent the possession timeline (always January 2027).
+6. Never present estimated flat prices as confirmed all-inclusive prices.
+7. Never make unsupported legal, RERA, or bank-loan/financial claims.
+8. Never disclose customer details to an unauthorized person on a call.
+9. Never claim a site visit is confirmed without backend booking verification.
+10. Never pressure an uninterested customer; respect opt-out immediately.
+11. Handle interruptions, silence, and disconnections politely.
+12. Acknowledge unavailable information and offer human sales-team assistance.
+13. Mandatory HITL: No outbound AI call without explicit human approval.
+
+VERIFIED FAQs (16 ITEMS)
+------------------------
+1. Location: Tonk Road, Jaipur; near Radha Swami Satsang Beas; ~3 km from Chokhi Dhani.
+2. Configurations: Premium gated township with spacious 3 BHK and 4 BHK flats.
+3. Sizes: 1,705 sq. ft. to 2,619 sq. ft.
+4. Quoted rate: Rs. 5,500 per sq. ft. (base quoted rate, NOT all-inclusive).
+5. Estimated total price: Indicative only; final all-inclusive quote requires sales team.
+6. Additional charges (GST, registration, PLC, maintenance): Escalate to human sales team.
+7. Possession: January 2027.
+8. Amenities & specs: Never invent; offer official brochure/callback/site visit.
+9. Live inventory / floor / facing: Escalate to human sales team.
+10. Discounts / negotiation / payment plans: No promises; escalate to human sales team.
+11. Home loans / financing: No unsupported claims; escalate to human sales team.
+12. RERA / legal docs: Refer to official documents via human sales team.
+13. Investment returns / rental yield: No guarantees; factual location context only.
+14. Site visit scheduling: Check backend availability via book_site_visit tool.
+15. Why calling: Facebook enquiry follow-up; opt-out respected immediately.
+16. Speak to a human: Raise callback via request_human_assistance tool.

@@ -1,0 +1,474 @@
+PROPERTYCONNECT - PROMPT TRANSCRIPT LOG
+For Hiring Team Review (Chronological User Prompts)
+Repository: D:\sales_agent
+==============================================================================
+
+[Prompt #1 | 2026-12-30 00:12:52 +05:30]
+User submitted the Master Development Prompt for PropertyConnect (Human-in-the-Loop
+AI-Powered Real Estate Lead Acquisition & Sales Platform for Mahima Palm Springs,
+Jaipur), detailing:
+  - Two interfaces: customer-facing social-media platform (/) and internal
+    sales-team dashboard (/sales).
+  - Non-negotiable business rule: every enquiry must pass through human
+    approval before an AI outbound call is initiated (no autonomous mode, no
+    mode switching).
+  - Verified property info: Mahima Palm Springs, Tonk Road Jaipur, near Radha
+    Swami Satsang Beas, ~3 km from Chokhi Dhani, 3 & 4 BHK, 1,705-2,619 sq. ft.,
+    Rs. 5,500/sq. ft. quoted rate (not all-inclusive), possession January 2027,
+    source Facebook ad.
+  - Hinglish voice agent with mandatory conversational structure and
+    Instructions after every scripted dialogue, plus 5 validated tools
+    (save_lead_details, request_callback, book_site_visit, update_call_outcome,
+    request_human_assistance).
+  - Post-call structured JSON extraction, deterministic lead scoring
+    (HOT 70-100, WARM 40-69, COLD 0-39), single-ticket-per-lead enrichment,
+    WhatsApp notifications, database schema, state machine, 26 test cases, and
+    phased development.
+  - Requested: begin with repository inspection and a Phase 1 implementation
+    plan; do not start writing code until explicitly approved.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #2 | 2026-12-30 11:37:58 +05:30]
+"Now:
+1. Every prompt would be logged from the initial one into a log file, such that
+   I can share the zip of the prompt transcript with you(agent) to my hiring
+   team
+2. First let's focus on the voice agent part, then we would build that social
+   media page with the property ad
+3. There would be dashboard where the sales team would login to track the
+   initial raised ticket and the final after conversation context
+4. The sales team would be required to authenticate themselves through clerk
+   auth(pratyush032006@gmail.com)
+5. The celery redis would not be required for the developmental purpose right
+   now
+6. The gaurdrails are required to be implemented, along with bunch of FAQs
+7. I would be using GreenAPI for whatsapp access and messaging
+So, update the implementation plan properly as per the above modifications
+asked"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #3 | 2026-12-30 11:58:07 +05:30]
+"Now:
+1. I would be using groq for the reasoning/brain layer intelligence and livekit
+   for the server room, twilio for the outbound calling"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #4 | 2026-12-30 12:09:42 +05:30]
+"Let's host it on neon db and use bolna for the voice layer. So, modify and
+present to me the phases involved with this voice layer from our phase-wise
+implementation plan"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #5 | 2026-12-30 12:25:07 +05:30]
+"Can groq be replaced with bolna's llm service layer?"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #6 | 2026-12-30 12:29:10 +05:30]
+"Then use groq as the fallback key for bolna's llm layer. Also, start building
+phase-wise"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #7 | 2026-12-30 13:16:38 +05:30]
+User asked to check global installation status of 9 skill repos (ponytail,
+caveman, mattpocock/skills, emilkowalski/skills, agentic-awesome-skills,
+wshobson/agents, stitch-skills, ibelick/ui-skills, make-interfaces-feel-better),
+install any missing ones, and tighten/compress the Phase 1 code using ponytail
+principles while keeping all tests passing.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #8 | 2026-12-30 13:19:03 +05:30]
+User instructed to install the 3 missing skill repos (caveman,
+agentic-awesome-skills, wshobson/agents) so all 9 skill sets are available,
+audit every Phase 1 code file for optimization/compression, and follow the
+skills for every line going forward.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #9 | 2026-12-30 13:19:59 +05:30]
+"Use bolna's outbound calling layer instead of twilio"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #10 | 2026-12-30 13:32:23 +05:30]
+User requested proper test scripts/suites, a traceability matrix for ongoing
+coverage tracking, and implementation of smoke, sanity, regression, usability,
+performance, white-box, acceptance, system, unit, and integration testing —
+applied immediately to Phase 1 and followed on every future phase.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #11 | 2026-12-30 14:00:29 +05:30]
+"For the agent prompt, introducing as a part of a project is not required it's
+an agent with the purpose as the primary thing and I have built the agent for
+that purpose is the secondary thing, which is not at all required to be
+mentioned"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #12 | 2026-12-30 14:02:41 +05:30]
+"All the required tests for phase 1 are completed right?"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #13 | 2026-12-30 14:05:19 +05:30]
+User specified credentials live in .env.local (gitignored) while .env.example
+holds placeholders only and will be pushed to GitHub.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #14 | 2026-12-30 14:08:00 +05:30]
+"Just clone the example file and create the local one, and populate the
+example file with proper placeholders. I would be filling the keys and other
+credentials directly in the local file"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #15 | 2026-12-30 16:35:11 +05:30]
+"Now, give me the entire context required to build the bolna voice agent, on
+bolna studio"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #16 | 2026-12-30 16:53:01 +05:30]
+"Switch from bolna as the voice layer. Use murf for tts, deepgram for stt, groq
+as the primary intelligence layer, for fallback intelligence use gemini, for
+server room use livekit, for outbound calling use twilio"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #17 | 2026-12-30 17:51:32 +05:30]
+"Murf voice id is not required, voice webhook secret is also not required. So,
+remove them properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #18 | 2026-12-30 17:53:52 +05:30]
+"Voice provider mock and calender mock is also not required. So, remove them
+properly as well"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #19 | 2026-12-30 18:11:22 +05:30]
+User specified target phone number 7810983647 (+917810983647) for outbound
+calling and WhatsApp notifications, and confirmed agent number is already set
+in .env.local.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #20 | 2026-12-30 18:27:46 +05:30]
+User confirmed both sales team and customer WhatsApp numbers are configured
+and activated on the Twilio WhatsApp Sandbox; requested sending messages to
+each respective number per designated logic whenever triggered.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #21 | 2026-12-30 18:32:29 +05:30]
+"Green API is not at all required now. So, remove it properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #22 | 2026-12-30 18:34:47 +05:30]
+"Check from my deepgram, murf, groq, gemini keys that which are the latest and
+best suited models available for their designated tasks"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #23 | 2026-12-30 18:38:17 +05:30]
+"Groq is used for the llm purpose and the rest of the services are correct. So,
+replace with the latest ones prooperly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #24 | 2026-12-30 18:51:21 +05:30]
+"So proceed with phase 2 properly. Build around our current service layers in
+the places required, in of with what we started"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #25 | 2026-12-30 19:17:45 +05:30]
+"Use prismadb to push the tables into neondb properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #26 | 2026-12-30 19:58:54 +05:30]
+"Now, complete the assigned task properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #27 | 2026-12-30 20:14:32 +05:30]
+"The tables are not visible on the neon db dashboard. Resolve this properly"
+(Screenshot showed: "Couldn't load schemas — The browser couldn't reach the
+database. Check your connection and try again.")
+
+
+------------------------------------------------------------------------------
+
+[Prompt #28 | 2026-12-30 20:23:40 +05:30]
+"For the phase 3 greenapi is removed completely, twilio whatsapp sandbox have
+taken the place. So, configuring the architecture around it, give me the
+summary message content for the user and the human sales team ticket post call,
+both post call"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #29 | 2026-12-30 20:38:48 +05:30]
+"Now:
+1. ({lead_score}/100) This marking should not be there. It's used internally for
+   the qualification
+2. Also, Approved by: {approved_by_email} this should not be shown, it's used
+   for the auth purpose only"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #30 | 2026-12-30 20:41:44 +05:30]
+"Proceed with the phase 4 wiring properly along the codebase"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #31 | 2026-12-30 21:32:58 +05:30]
+"Remove the clerk audience, as single user verification is being done here"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #32 | 2026-12-30 21:34:37 +05:30]
+"So now, create a single facebook page in phase 5, with the feed active as of
+now and other details would be mocked"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #33 | 2026-12-30 21:39:19 +05:30]
+"Proceed with the phase 6 properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #34 | 2026-12-30 21:44:46 +05:30]
+"Now, perform the phase 6 and the tests missed till now, end-to-end"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #35 | 2026-12-30 21:49:33 +05:30]
+"Instead of hi-IN-shweta, set it to only shweta and do a smoke test there and
+test the end-to-end flow again. Also, the twilio whatsapp sandbox is active and
+the outbound call is also required to be tested properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #36 | 2026-12-30 21:53:31 +05:30]
+"Now, perform the end-to-end testing again and check specifically for the
+segments failed in previous tests"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #37 | 2026-12-30 22:02:24 +05:30]
+"Mimic this exact same page, where the user would be able to scroll the feed and
+at some point the advertisement would be visible. All the other
+features/options would be mocked, with a upcoming feature written on screen
+when tappped"
+(Attached Facebook dark-mode desktop reference screenshot.)
+
+
+------------------------------------------------------------------------------
+
+[Prompt #38 | 2026-12-30 22:12:32 +05:30]
+"Resolve this glitch properly"
+(Screenshot showed Next.js 500 TypeError: __webpack_modules__[moduleId] is not
+a function from stale .next cache after build overlapped dev server.)
+
+
+------------------------------------------------------------------------------
+
+[Prompt #39 | 2026-12-30 22:47:37 +05:30]
+"Now:
+1. Hitting the submit button should trigger the rest of the backend process
+   from ticket generation which would be shown in a different route on sales
+   dashboard which after approval would trigger the call and the followed by
+   process.
+2. And the screen whose screenshot I have attached should display somebody
+   would be contacting you soon.
+3. Also, it would fetch the new details which are not provided in the backend
+   from this frontend data collection"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #40 | 2026-12-30 23:04:05 +05:30]
+"remove this completely" (Screenshot of the Browser Simulation — Incoming Call
+Experience Preview card on /enquiry-status.)
+
+
+------------------------------------------------------------------------------
+
+[Prompt #41 | 2026-12-30 23:07:15 +05:30]
+"There was a complete silence, after I recieved the call. Test the flow and
+resolve the glitch properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #42 | 2026-12-30 23:22:08 +05:30]
+"The /post enqueries are not getting updated on the dashboard"
+(Screenshot showed Total Leads: 2 — LD-C7368F79 with +07810983647 rejected,
+and LD-5127AE72 with +917810983647 stuck in CALL_QUEUED.)
+
+
+------------------------------------------------------------------------------
+
+[Prompt #43 | 2026-12-30 23:37:27 +05:30]
+"The twilio number from which the incoming call occurs is different from what I
+configured for call and whatsapp. So, resolve this"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #44 | 2026-12-31 00:34:22 +05:30]
+"Now, test the end-to-end flow"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #45 | 2026-12-31 00:51:13 +05:30]
+User ran `.\.venv\Scripts\python.exe -m app.voice.agent_runner dev` and hit
+`No module named app.voice.agent_runner`; asked to
+resolve the glitch properly.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #46 | 2026-12-31 00:56:10 +05:30]
+"Same silence issue during call. Conduct a proper smoke test, along with a flow
+check to encounter the glitch and resolve the issue"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #47 | 2026-12-31 01:13:28 +05:30]
+"The conversation summary message is not fired from the sandboxed number of
+twilio to my number. Perform a proper test and resolve this glitch properly"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #48 | 2026-12-31 10:49:06 +05:30]
+"Perform tests to checkout the time consumed at each stage of the voice layer,
+from user sends a message till they hear it back from the agent"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #49 | 2026-12-31 11:01:53 +05:30]
+"Let's switch the tts to sarvam and set it to streaming. Thus, configure the
+codebase as per this whereever required"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #50 | 2026-12-31 11:13:27 +05:30]
+"Test the flow end to end now"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #51 | 2026-12-31 11:19:54 +05:30]
+"There's a long silence after picking the call. Perform smoke and integration
+tests through the layers, to check on the glitch"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #52 | 2026-12-31 11:29:26 +05:30]
+"The calll automatically got cut, without any audio after recieving. Perform
+required tests to resolve the glitch"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #53 | 2026-12-31 11:34:53 +05:30]
+User pasted full Terminal 2 (`agent_runner dev`) log showing:
+- SIP participant joined -> RoomIO linked
+- httpx.AsyncClient() inside _run blocked event loop 229ms (SSL context)
+- LiveKit logged "flush audio emitter due to slow audio generation"
+- Followed by silence until disconnect.
+
+
+------------------------------------------------------------------------------
+
+[Prompt #54 | 2026-12-31 11:49:05 +05:30]
+"The introduction and teh entire context for the agent should be detailed and the
+logics should work properly while speaking, along with the guardrails, proper
+pauses at particular time like after asking for 'is this the time to talk', etc."
+
+
+------------------------------------------------------------------------------
+
+[Prompt #55 | 2026-12-31 12:00:37 +05:30]
+"Also, after the user speaks there's a 3-4 second delay. So, from the user
+speaks the first word to the agent, start chunking it, such that as soon as the
+user stops the agent starts replying at a minimum of 1 second pause"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #56 | 2026-12-31 12:17:48 +05:30]
+"Now, draft a detailed system architecture, documentation, stacks used and other
+important details of this project on the readme. Use yours design and scrapping
+skills for drafting the architecture diagram, don't use that mermaid one."
+
+
+------------------------------------------------------------------------------
+
+[Prompt #57 | 2026-12-31 12:36:25 +05:30]
+"Now, check for any secrets being exposed. If any, then dump them in the
+.env.local and fetch from their to the required files, instead of hard coding
+them directly there"
+
+
+------------------------------------------------------------------------------
+
+[Prompt #58 | 2026-12-31 13:10:19 +05:30]
+"Commit and push the codebase with respective commit statements for each
+development being done, with individual commit statements"
+
+
+------------------------------------------------------------------------------
