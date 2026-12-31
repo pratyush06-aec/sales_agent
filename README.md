@@ -13,8 +13,24 @@ PropertyConnect connects a Facebook-style customer acquisition feed with a **bac
 
 ![PropertyConnect System Architecture](docs/architecture-diagram.svg)
 
-## Sales Dashboard Preview
+## Application Screenshots
 
+### 1. Customer Facebook-Style Feed (`/`)
+![PropertyConnect Facebook Feed](docs/facebook-feed.png)
+
+*Dark-mode social feed replica featuring organic posts leading to the sponsored **Mahima Palm Springs** advertisement (zero links to `/sales`).*
+
+### 2. Enquiry Form (`/enquiry`)
+![PropertyConnect Enquiry Form](docs/enquiry-form.png)
+
+*Customer enquiry and site visit request form with explicit contact consent capture.*
+
+### 3. Customer Enquiry Status (`/enquiry-status`)
+![PropertyConnect Enquiry Status](docs/enquiry-status.png)
+
+*Public status lookup page protected by reference ID and last 4 phone digits (internal scores and approval metadata are never exposed).*
+
+### 4. Internal Sales Dashboard (`/sales`)
 ![PropertyConnect Sales Dashboard](docs/sales-dashboard.png)
 
 *Internal `/sales` desk showing 11 real-time KPI cards, the mandatory Pending Approvals Queue, and the unified Initial & Post-Conversation Tickets table (synced via `BroadcastChannel` and 2-second polling).*
