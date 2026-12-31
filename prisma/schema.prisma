@@ -1,0 +1,167 @@
+// PropertyConnect schema — mirrors backend/app/models/* for Neon PostgreSQL.
+// Push with: npx prisma@6 db push (loads DATABASE_URL from .env.local via dotenv)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          Int      @id @default(autoincrement())
+  clerkUserId String?  @unique @map("clerk_user_id") @db.VarChar(128)
+  name        String   @db.VarChar(160)
+  phone       String   @db.VarChar(32)
+  email       String?  @db.VarChar(255)
+  role        String   @default("CUSTOMER") @db.VarChar(32)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  leads Lead[]
+
+  @@index([phone])
+  @@index([email])
+  @@map("users")
+}
+
+model Lead {
+  id                 Int      @id @default(autoincrement())
+  leadRef            String   @unique @map("lead_ref") @db.VarChar(32)
+  userId             Int      @map("user_id")
+  source             String   @default("FACEBOOK_AD") @db.VarChar(64)
+  preferredBhk       String?  @map("preferred_bhk") @db.VarChar(32)
+  purpose            String?  @db.VarChar(64)
+  budget             String?  @db.VarChar(64)
+  preferredVisitDate String?  @map("preferred_visit_date") @db.VarChar(64)
+  notes              String?  @db.Text
+  leadStatus         String   @default("PENDING_APPROVAL") @map("lead_status") @db.VarChar(40)
+  consentStatus      String   @default("GRANTED") @map("consent_status") @db.VarChar(32)
+  optedOut           Boolean  @default(false) @map("opted_out")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Restrict)
+  approvals     Approval[]
+  calls         Call[]
+  ticket        Ticket?
+  notifications Notification[]
+  appointments  Appointment[]
+  events        Event[]
+
+  @@index([userId])
+  @@index([leadStatus])
+  @@map("leads")
+}
+
+model Approval {
+  id                Int      @id @default(autoincrement())
+  leadId            Int      @map("lead_id")
+  approvedByEmail   String   @map("approved_by_email") @db.VarChar(255)
+  approvedByClerkId String?  @map("approved_by_clerk_id") @db.VarChar(128)
+  decision          String   @db.VarChar(40)
+  notes             String?  @db.Text
+  decidedAt         DateTime @default(now()) @map("decided_at") @db.Timestamptz(6)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@map("approvals")
+}
+
+model Call {
+  id             Int       @id @default(autoincrement())
+  leadId         Int       @map("lead_id")
+  provider       String    @default("livekit_twilio") @db.VarChar(32)
+  providerCallId String    @unique @map("provider_call_id") @db.VarChar(128)
+  transcript     String?   @db.Text
+  recordingUrl   String?   @map("recording_url") @db.VarChar(512)
+  callStatus     String    @default("CALL_QUEUED") @map("call_status") @db.VarChar(40)
+  outcome        String?   @db.VarChar(40)
+  duration       Int?
+  startedAt      DateTime  @default(now()) @map("started_at") @db.Timestamptz(6)
+  completedAt    DateTime? @map("completed_at") @db.Timestamptz(6)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([callStatus])
+  @@map("calls")
+}
+
+model Ticket {
+  id                Int      @id @default(autoincrement())
+  ticketRef         String   @unique @map("ticket_ref") @db.VarChar(32)
+  leadId            Int      @unique @map("lead_id")
+  intent            String?  @db.VarChar(64)
+  leadScore         Int?     @map("lead_score")
+  leadCategory      String?  @map("lead_category") @db.VarChar(16)
+  configuration     String?  @db.VarChar(32)
+  budget            String?  @db.VarChar(64)
+  purchaseTimeline  String?  @map("purchase_timeline") @db.VarChar(64)
+  siteVisitInterest Boolean? @map("site_visit_interest")
+  objections        Json?
+  summary           String?  @db.Text
+  nextAction        String   @default("Review and approve AI calling") @map("next_action") @db.VarChar(128)
+  assignedTo        String?  @map("assigned_to") @db.VarChar(255)
+  ticketStatus      String   @default("OPEN_PENDING_APPROVAL") @map("ticket_status") @db.VarChar(40)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadCategory])
+  @@index([ticketStatus])
+  @@map("tickets")
+}
+
+model Notification {
+  id                Int      @id @default(autoincrement())
+  leadId            Int      @map("lead_id")
+  recipientType     String   @map("recipient_type") @db.VarChar(32)
+  provider          String   @default("twilio") @db.VarChar(32)
+  providerMessageId String?  @map("provider_message_id") @db.VarChar(128)
+  messageType       String   @map("message_type") @db.VarChar(64)
+  deliveryStatus    String   @default("PENDING") @map("delivery_status") @db.VarChar(32)
+  attempts          Int      @default(0)
+  errorMessage      String?  @map("error_message") @db.Text
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@index([deliveryStatus])
+  @@map("notifications")
+}
+
+model Appointment {
+  id                    Int      @id @default(autoincrement())
+  leadId                Int      @map("lead_id")
+  preferredDate         String   @map("preferred_date") @db.VarChar(32)
+  preferredTime         String   @map("preferred_time") @db.VarChar(32)
+  appointmentStatus     String   @default("CONFIRMED") @map("appointment_status") @db.VarChar(40)
+  confirmationReference String   @unique @map("confirmation_reference") @db.VarChar(64)
+  createdAt             DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lead Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+
+  @@index([leadId])
+  @@map("appointments")
+}
+
+model Event {
+  id              Int      @id @default(autoincrement())
+  leadId          Int?     @map("lead_id")
+  eventType       String   @map("event_type") @db.VarChar(64)
+  eventPayload    Json?    @map("event_payload")
+  idempotencyKey  String?  @unique @map("idempotency_key") @db.VarChar(128)
+  processedStatus String   @default("RECORDED") @map("processed_status") @db.VarChar(32)
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  lead Lead? @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@index([eventType])
+  @@map("events")
+}
