@@ -13,11 +13,17 @@ PropertyConnect connects a Facebook-style customer acquisition feed with a **bac
 
 ![PropertyConnect System Architecture](docs/architecture-diagram.svg)
 
+## Sales Dashboard Preview
+
+![PropertyConnect Sales Dashboard](docs/sales-dashboard.png)
+
+*Internal `/sales` desk showing 11 real-time KPI cards, the mandatory Pending Approvals Queue, and the unified Initial & Post-Conversation Tickets table (synced via `BroadcastChannel` and 2-second polling).*
+
 ### End-to-End Flow
 1. Customer discovers the **Mahima Palm Springs** sponsored ad on the dark-mode Facebook feed (`/`), views verified facts (`/property`), and submits an enquiry (`/enquiry`).
 2. FastAPI validates consent, normalizes Indian phone numbers (`0XXXXXXXXXX` / `XXXXXXXXXX` → `+91XXXXXXXXXX`), persists the lead as `PENDING_APPROVAL`, and creates **one initial ticket** atomically in **Neon PostgreSQL**.
 3. The customer is redirected to `/enquiry-status`, displaying **"Somebody would be contacting you soon."** along with their submitted enquiry details (zero internal fields leaked).
-4. An authorized sales representative signs into `/sales` via **Clerk Auth** and reviews the pending enquiry (5-second live auto-polling).
+4. An authorized sales representative signs into `/sales` via **Clerk Auth** and reviews the pending enquiry (`BroadcastChannel` instant sync + 2-second live auto-polling).
 5. Clicking **Approve AI Call** records the approval audit row, transitions `APPROVED` → `READY_TO_CALL`, dispatches the **`propertyconnect-ananya`** LiveKit worker, waits `2s`, and dials the customer through **Twilio SIP**.
 6. **Ananya** conducts a natural Hinglish conversation following an **8-stage flow with strict stop-and-wait pauses**, **13 guardrails**, **16 verified FAQs**, and **4 live backend tools**.
 7. On hang-up, the worker posts the transcript to `POST /api/webhooks/voice` (matched by `provider_call_id`, `lead_id`, or `room_name` for zero unmatched drops).
