@@ -1,0 +1,6 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "python -m app.voice.agent_runner start"
+restartPolicyType = "on_failure"
