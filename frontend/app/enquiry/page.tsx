@@ -41,6 +41,11 @@ export default function EnquiryPage() {
         consent_granted: true,
         source: "FACEBOOK_AD",
       });
+      if (typeof BroadcastChannel !== "undefined") {
+        const ch = new BroadcastChannel("propertyconnect-leads");
+        ch.postMessage({ type: "lead.created", lead_ref: res.lead_ref });
+        ch.close();
+      }
       const last4 = phone.replace(/\D/g, "").slice(-4);
       router.push(
         `/enquiry-status?ref=${encodeURIComponent(res.lead_ref)}&last4=${encodeURIComponent(last4)}&dup=${res.duplicate ? "1" : "0"}`

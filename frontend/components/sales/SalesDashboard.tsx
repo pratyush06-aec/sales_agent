@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { UserButton, useAuth } from "@clerk/nextjs";
 import {
   CalendarCheck,
@@ -65,10 +65,13 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
 
   const authToken = auth.token;
   const authDevEmail = auth.devEmail;
+  const inFlightRef = useRef(false);
 
-  const loadAll = useCallback(async () => {
+  const loadAll = useCallback(async (silent = false) => {
+    if (silent && inFlightRef.current) return;
+    inFlightRef.current = true;
     const reqAuth = { token: authToken, devEmail: authDevEmail };
-    setLoading(true);
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const [m, a, t, ap] = await Promise.all([
@@ -88,16 +91,30 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
         prev ? t.items.find((x) => x.ticket_ref === prev.ticket_ref) ?? null : null
       );
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Failed to load dashboard.");
+      if (!silent) setError(e instanceof Error ? e.message : "Failed to load dashboard.");
     } finally {
-      setLoading(false);
+      inFlightRef.current = false;
+      if (!silent) setLoading(false);
     }
   }, [authToken, authDevEmail, categoryFilter, search]);
 
   useEffect(() => {
     loadAll();
-    const id = window.setInterval(loadAll, 5000);
-    return () => window.clearInterval(id);
+    const id = window.setInterval(() => loadAll(true), 2000);
+    const onFocus = () => loadAll(true);
+    window.addEventListener("focus", onFocus);
+    const ch =
+      typeof BroadcastChannel !== "undefined"
+        ? new BroadcastChannel("propertyconnect-leads")
+        : null;
+    if (ch) {
+      ch.onmessage = () => loadAll(true);
+    }
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("focus", onFocus);
+      ch?.close();
+    };
   }, [loadAll]);
 
   const handleDecision = async (
@@ -166,7 +183,7 @@ function DashboardBody({ auth, emailLabel }: { auth: AuthContextHeaders; emailLa
             <span className="hidden text-xs text-slate-500 sm:inline">{emailLabel}</span>
             <button
               type="button"
-              onClick={loadAll}
+              onClick={() => loadAll(false)}
               aria-label="Refresh dashboard"
               className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-transform duration-150 ease-out active:scale-[0.97] hover:bg-slate-50"
             >
