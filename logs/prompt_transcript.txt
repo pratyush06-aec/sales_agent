@@ -500,3 +500,19 @@ be able to see the updates on the dashboard"
 "Now, push the updates made and log this as well"
 
 ------------------------------------------------------------------------------
+
+[Prompt #64 | 2026-12-31 15:38:00 +05:30]
+"Remove the authetication part and make the sales dashboard available as it
+was previously. Also, log the prompts from now on"
+
+------------------------------------------------------------------------------
+
+[Prompt #65 | 2026-12-31 15:40:05 +05:30]
+"So, remove the clerk part completely from the codebase"
+
+------------------------------------------------------------------------------
+
+[Prompt #66 | 2026-12-31 15:42:18 +05:30]
+"Clean up the env files for the same as well and push the updates"
+
+------------------------------------------------------------------------------

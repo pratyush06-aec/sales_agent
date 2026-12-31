@@ -12,7 +12,7 @@ Updated after every phase. Statuses: `PASS`, `FAIL`, `PLANNED`.
 | REQ-06 | Duplicate enquiry within 24h returns existing lead/ticket | P1 | `TC-REG-01` | regression, integration | PASS |
 | REQ-07 | Public status hides internal score/category/notes & checks `phone_last4` | P1 | `TC-USA-01`, `TC-ACC-04` | usability, acceptance | PASS |
 | REQ-08 | Consent required (`consent_granted=false` rejected with clear error) | P1 | `TC-USA-02` | usability, acceptance | PASS |
-| REQ-09 | Clerk auth allowlist blocks unauth (`401`) & non-allowlisted (`403`) | P1 | `TC-INT-02`, `TC-ACC-05` | integration, acceptance | PASS |
+| REQ-09 | Sales email allowlist blocks missing (`401`) & non-allowlisted (`403`) | P1 | `TC-INT-02`, `TC-ACC-05` | integration, acceptance | PASS |
 | REQ-10 | All invalid state transitions raise `409` (white-box branch matrix) | P1 | `TC-WBX-01` | whitebox, unit | PASS |
 | REQ-11 | Calling unapproved / rejected / opted-out lead blocked (`403`) | P1 | `TC-WBX-02`, `TC-ACC-06` | whitebox, acceptance | PASS |
 | REQ-12 | Approved lead triggers LiveKit+Twilio call; duplicate active call blocked | P1 | `TC-SYS-01`, `TC-REG-02` | system, regression | PASS |
@@ -26,7 +26,7 @@ Updated after every phase. Statuses: `PASS`, `FAIL`, `PLANNED`.
 | REQ-19b | LiveKit worker runtime config (`nova-3-general`, Sarvam streaming `bulbul:v3`, `gpt-oss-120b`, `gemini-2.5-flash`) | P2 | `TC-P2-WORKER` | unit, sanity | PASS |
 | REQ-19c | Protected sales ops APIs (`tickets`, `approvals`, `leads`, `appointments`, `metrics`, `analyze`) | P2 | `TC-P2-API` | integration, system, acceptance | PASS |
 | REQ-20 | WhatsApp notifications (Twilio Sandbox) + failure isolation | P3 | `TC-P2-P3-*` | integration, system, usability, regression | PASS |
-| REQ-21 | Clerk-protected `/sales` dashboard (initial + final ticket context) | P4 | `TC-P4-BUILD` | system, usability, acceptance | PASS |
+| REQ-21 | `/sales` dashboard (initial + final ticket context) | P4 | `TC-P4-BUILD` | system, usability, acceptance | PASS |
 | REQ-22 | Customer Facebook feed (`/`), `/property`, `/enquiry`, `/enquiry-status` | P5 | `TC-P5-BUILD` | system, usability, performance | PASS |
 | REQ-23 | Full 16-step E2E workflow verified (`test_phase6_e2e.py`); live Twilio SIP call pending public tunnel | P6 | `TC-P6-E2E` | system, acceptance, regression | PASS (automated) |
 

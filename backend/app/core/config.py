@@ -16,10 +16,7 @@ class Settings(BaseSettings):
     # Neon PostgreSQL target DB; SQLite fallback for isolated local dev/tests
     database_url: str = "sqlite:///./propertyconnect_dev.db"
 
-    # Clerk Auth
-    clerk_issuer_url: str = ""
-    clerk_jwks_url: str = ""
-    clerk_secret_key: str = ""
+    # Sales Dashboard Allowlist (no Clerk auth)
     allowed_sales_emails: str = ""
     dev_auth_bypass: bool = True
 

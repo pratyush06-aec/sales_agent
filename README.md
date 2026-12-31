@@ -39,7 +39,7 @@ PropertyConnect connects a Facebook-style customer acquisition feed with a **bac
 1. Customer discovers the **Mahima Palm Springs** sponsored ad on the dark-mode Facebook feed (`/`), views verified facts (`/property`), and submits an enquiry (`/enquiry`).
 2. FastAPI validates consent, normalizes Indian phone numbers (`0XXXXXXXXXX` / `XXXXXXXXXX` → `+91XXXXXXXXXX`), persists the lead as `PENDING_APPROVAL`, and creates **one initial ticket** atomically in **Neon PostgreSQL**.
 3. The customer is redirected to `/enquiry-status`, displaying **"Somebody would be contacting you soon."** along with their submitted enquiry details (zero internal fields leaked).
-4. An authorized sales representative signs into `/sales` via **Clerk Auth** and reviews the pending enquiry (`BroadcastChannel` instant sync + 2-second live auto-polling).
+4. An authorized sales representative opens `/sales` directly and reviews the pending enquiry (`BroadcastChannel` instant sync + 2-second live auto-polling).
 5. Clicking **Approve AI Call** records the approval audit row, transitions `APPROVED` → `READY_TO_CALL`, dispatches the **`propertyconnect-ananya`** LiveKit worker, waits `2s`, and dials the customer through **Twilio SIP**.
 6. **Ananya** conducts a natural Hinglish conversation following an **8-stage flow with strict stop-and-wait pauses**, **13 guardrails**, **16 verified FAQs**, and **4 live backend tools**.
 7. On hang-up, the worker posts the transcript to `POST /api/webhooks/voice` (matched by `provider_call_id`, `lead_id`, or `room_name` for zero unmatched drops).
@@ -53,7 +53,7 @@ PropertyConnect connects a Facebook-style customer acquisition feed with a **bac
 | Layer | Technology / Model | Purpose |
 | --- | --- | --- |
 | **Frontend** | Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, Lucide | Facebook-style customer feed (`/`, `/property`, `/enquiry`, `/enquiry-status`) & CRM dashboard (`/sales`) |
-| **Authentication** | Clerk Auth (`@clerk/nextjs` + FastAPI RS256 JWKS verification) | Protects `/sales` and all internal APIs (emails from `ALLOWED_SALES_EMAILS`) |
+| **Access Control** | Email allowlist (`ALLOWED_SALES_EMAILS`) via `X-Dev-User-Email` | Restricts internal `/sales` API calls in development |
 | **Backend API** | Python 3.13, FastAPI, Pydantic v2, SQLAlchemy 2, FastAPI `BackgroundTasks` | Business rules, HITL state machine, idempotency, webhooks, tools, scoring |
 | **Database** | **Neon PostgreSQL** (schema mirrored in `prisma/schema.prisma`, SQLite for isolated pytest) | Stores 8 relational tables (`users`, `leads`, `approvals`, `calls`, `tickets`, `notifications`, `appointments`, `events`) |
 | **Voice Server Room** | LiveKit Cloud + `livekit-agents` 1.9.7 + Silero VAD | Real-time audio media room, agent dispatch, turn detection |
@@ -123,11 +123,11 @@ Defined identically in `backend/app/models/` and `prisma/schema.prisma`:
 | `GET` | `/api/properties/mahima-palm-springs` | Public | Verified facts (`/faqs`, `/guardrails`) |
 | `POST` | `/api/leads` | Public | Creates `PENDING_APPROVAL` lead + 1 initial ticket |
 | `GET` | `/api/leads/{lead_ref}/status?phone_last4=XXXX` | Public | Safe customer status + submitted details |
-| `GET` | `/api/approvals` | Clerk | Pending approval queue |
-| `POST` | `/api/leads/{id}/approve` \| `/reject` \| `/request-information` | Clerk | Human review (`approve` triggers outbound AI call) |
-| `GET` | `/api/tickets` \| `/api/tickets/{ref}` \| `PATCH /api/tickets/{ref}` | Clerk | Unified initial + post-call ticket ops |
-| `GET` | `/api/dashboard/metrics` | Clerk | 11 KPI counts for `/sales` |
-| `POST` | `/api/calls/start` \| `GET /api/calls/{id}` \| `POST /api/calls/{id}/analyze` | Clerk | Call start (guard-enforced), detail & re-analysis |
+| `GET` | `/api/approvals` | Allowlist | Pending approval queue |
+| `POST` | `/api/leads/{id}/approve` \| `/reject` \| `/request-information` | Allowlist | Human review (`approve` triggers outbound AI call) |
+| `GET` | `/api/tickets` \| `/api/tickets/{ref}` \| `PATCH /api/tickets/{ref}` | Allowlist | Unified initial + post-call ticket ops |
+| `GET` | `/api/dashboard/metrics` | Allowlist | 11 KPI counts for `/sales` |
+| `POST` | `/api/calls/start` \| `GET /api/calls/{id}` \| `POST /api/calls/{id}/analyze` | Allowlist | Call start (guard-enforced), detail & re-analysis |
 | `POST` | `/api/webhooks/voice` | Worker | Idempotent call completion webhook (matches `provider_call_id`, `lead_id`, or `room_name`) |
 | `POST` | `/api/voice/tools/*` | Worker | `save-lead-details`, `request-callback`, `book-site-visit`, `update-call-outcome`, `request-human-assistance` |
 
@@ -135,7 +135,7 @@ Defined identically in `backend/app/models/` and `prisma/schema.prisma`:
 
 ## Local Setup & Run (3 Terminals)
 
-1. Copy `.env.example` → `.env.local` (root) and `frontend/.env.example` → `frontend/.env.local`. Fill in Neon, Clerk, LiveKit, Twilio, Deepgram, Sarvam, Groq, and Gemini credentials. *(Never commit `.env.local`.)*
+1. Copy `.env.example` → `.env.local` (root) and `frontend/.env.example` → `frontend/.env.local`. Fill in Neon, LiveKit, Twilio, Deepgram, Sarvam, Groq, and Gemini credentials. *(Never commit `.env.local`.)*
 2. Install dependencies:
    ```powershell
    cd D:\sales_agent\backend; python -m venv .venv; .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -152,7 +152,7 @@ Defined identically in `backend/app/models/` and `prisma/schema.prisma`:
    # Terminal 3 — Next.js Frontend
    cd D:\sales_agent\frontend; pnpm dev
    ```
-4. Open `http://localhost:3000` (customer Facebook feed) and `http://localhost:3000/sales` (Clerk-protected sales dashboard).
+4. Open `http://localhost:3000` (customer Facebook feed) and `http://localhost:3000/sales` (internal sales dashboard).
 
 > **Jio/Reliance DNS note:** Some ISP routers refuse `*.neon.tech` DNS lookups. If Neon shows *"Couldn't load schemas"*, switch Windows/Chrome DNS to `8.8.8.8` / `1.1.1.1`.
 

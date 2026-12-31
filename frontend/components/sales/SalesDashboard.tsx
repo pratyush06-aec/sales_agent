@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SignIn, UserButton, useAuth, useUser } from "@clerk/nextjs";
 import {
   CalendarCheck,
   CheckCircle2,
@@ -21,8 +20,6 @@ import type {
   PendingApprovalItem,
   TicketRecord,
 } from "@/types/sales";
-
-const HAS_CLERK = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
 
 function CategoryBadge({ category }: { category: TicketRecord["lead_category"] }) {
   if (!category) {
@@ -201,7 +198,6 @@ function DashboardBody({
             >
               <RefreshCw className={cn("size-4 shrink-0", loading && "animate-spin")} />
             </button>
-            {HAS_CLERK && <UserButton />}
           </div>
         </div>
       </header>
@@ -515,78 +511,7 @@ function DashboardBody({
   );
 }
 
-function ClerkSalesDashboard() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
-  const { user } = useUser();
-  const [token, setToken] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    if (!isLoaded || !isSignedIn) {
-      setToken(null);
-      return;
-    }
-    getToken().then((t) => {
-      if (active) setToken(t);
-    });
-    return () => {
-      active = false;
-    };
-  }, [isLoaded, isSignedIn, getToken]);
-
-  if (!isLoaded) {
-    return (
-      <div className="min-h-dvh flex items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Checking authentication…
-      </div>
-    );
-  }
-  if (!isSignedIn) {
-    return (
-      <main className="min-h-dvh flex flex-col items-center justify-center gap-4 bg-slate-50 p-6">
-        <div className="text-center">
-          <h1 className="text-base font-semibold tracking-tight text-slate-900">
-            PropertyConnect Sales Desk
-          </h1>
-          <p className="mt-1 text-xs text-slate-500">
-            Sign in with Clerk to access enquiries and approve outbound AI calls.
-          </p>
-        </div>
-        <SignIn routing="hash" forceRedirectUrl="/sales" />
-      </main>
-    );
-  }
-  if (!token) {
-    return (
-      <div className="min-h-dvh flex items-center justify-center bg-slate-50 text-sm text-slate-500">
-        Verifying Clerk session…
-      </div>
-    );
-  }
-  const emailLabel = user?.primaryEmailAddress?.emailAddress ?? "Clerk Authenticated";
-  return <DashboardBody auth={{ token }} emailLabel={emailLabel} getFreshToken={getToken} />;
-}
-
 export function SalesDashboard() {
-  if (HAS_CLERK) {
-    return <ClerkSalesDashboard />;
-  }
-  if (process.env.NEXT_PUBLIC_DEV_AUTH_BYPASS === "true") {
-    const devEmail = process.env.NEXT_PUBLIC_DEV_USER_EMAIL ?? "sales@example.com";
-    return <DashboardBody auth={{ devEmail }} emailLabel={`Dev Mode (${devEmail})`} />;
-  }
-  return (
-    <main className="min-h-dvh flex items-center justify-center bg-slate-50 p-6">
-      <div className="max-w-sm w-full rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-700 shadow-sm">
-        <h1 className="text-base font-semibold text-slate-900">Clerk Authentication Required</h1>
-        <p className="mt-2 text-slate-600">
-          Add{" "}
-          <code className="rounded bg-slate-100 px-1">NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> and{" "}
-          <code className="rounded bg-slate-100 px-1">CLERK_SECRET_KEY</code> to{" "}
-          <code className="rounded bg-slate-100 px-1">frontend/.env.local</code>, then restart the
-          frontend server to sign in with Clerk.
-        </p>
-      </div>
-    </main>
-  );
+  const devEmail = process.env.NEXT_PUBLIC_DEV_USER_EMAIL ?? "sales@example.com";
+  return <DashboardBody auth={{ devEmail }} emailLabel={`Dev Mode (${devEmail})`} />;
 }
